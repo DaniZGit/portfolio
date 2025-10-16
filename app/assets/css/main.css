@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: "Public Sans", sans-serif;
+
+  --color-green-50: #effdf5;
+  --color-green-100: #d9fbe8;
+  --color-green-200: #b3f5d1;
+  --color-green-300: #75edae;
+  --color-green-400: #00dc82;
+  --color-green-500: #00c16a;
+  --color-green-600: #00a155;
+  --color-green-700: #007f45;
+  --color-green-800: #016538;
+  --color-green-900: #0a5331;
+  --color-green-950: #052e16;
+}
+
+@theme {
+  --animate-wiggle: wiggle 0.4s ease-in-out;
+  --animate-wiggle-fast: wiggle 0.2s ease-in-out;
+  --animate-wiggle-idle: wiggle-idle 5s ease-in-out infinite;
+  --animate-scanline-move: scanline-move 1s linear infinite;
+
+  @keyframes wiggle {
+    0% {
+      transform: skewX(24deg);
+    }
+    10% {
+      transform: skewX(-8deg);
+    }
+    20% {
+      transform: skewX(55deg);
+    }
+    30% {
+      transform: skewX(-90deg);
+    }
+    40% {
+      transform: skewX(29deg);
+    }
+    50% {
+      transform: skewX(-90deg);
+    }
+    60% {
+      transform: skewX(3deg);
+    }
+    70% {
+      transform: skewX(-2deg);
+    }
+    80% {
+      transform: skewX(1deg);
+    }
+    90% {
+      transform: skewX(10deg);
+    }
+    100% {
+      transform: skewX(0deg);
+    }
+  }
+
+  @keyframes wiggle-interval {
+    0% {
+      transform: skewX(24deg);
+    }
+    1% {
+      transform: skewX(-9deg);
+    }
+    2% {
+      transform: skewX(55deg);
+    }
+    3% {
+      transform: skewX(-90deg);
+    }
+    4% {
+      transform: skewX(29deg);
+    }
+    5% {
+      transform: skewX(-2deg);
+    }
+    6%,
+    100% {
+      transform: skewX(0deg); /* idle for the rest of the cycle */
+    }
+  }
+}
+
+@utility glitch {
+  @apply relative;
+  /* Custom text-shadow */
+
+  /* Hover effects */
+  &:hover {
+    @apply glitch-hover;
+  }
+}
+
+@utility glitch-hover {
+  animation: var(--animate-wiggle);
+  text-shadow: 30px 13px rgba(194, 0, 248, 1), -38px -13px rgba(1, 250, 253, 1);
+  z-index: 9999;
+}
+
+@utility glitch-border {
+  /* Use @apply to convert the CSS properties to Tailwind classes */
+  @apply bg-no-repeat bg-center cursor-pointer overflow-visible;
+
+  /* Tailwind doesn't have direct utility classes for background-size: 200% 200%, 
+     so it must be applied directly. */
+  background-size: 165% 165%;
+
+  /* The image URL must also be applied directly since Tailwind's background utilities 
+     only handle color or default gradients/patterns. */
+  background-image: url("/images/glitch-border.png");
+
+  /* Optional: You may want to add other styling (like padding, text color, etc.)
+     to make it a functional button, as Tailwind emphasizes utility composition.
+     Example additions: */
+  @apply p-4 text-white font-bold transition duration-300;
+
+  /* Crucial for the image to act as a border: */
+  @apply bg-transparent border-none;
+}
+
+@utility bg-holy {
+  background: radial-gradient(
+    circle,
+    rgba(56, 17, 119, 1) 0%,
+    rgba(148, 187, 233, 0) 80%
+  );
+}
+
+@utility animate-wiggle-fast {
+  animation: var(--animate-wiggle-fast);
+}
